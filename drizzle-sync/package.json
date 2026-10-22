@@ -1,0 +1,23 @@
+{
+  "name": "headband-example-drizzle-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:setup": "tsx --env-file=.env scripts/setup-db.ts",
+    "demo": "tsx --env-file=.env scripts/demo.ts",
+    "demo:inline": "tsx --env-file=.env scripts/demo-inline.ts"
+  },
+  "dependencies": {
+    "@headband/drizzle": "0.1.0",
+    "@headband/sync": "0.1.0",
+    "drizzle-orm": "0.45.4",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@headband/cli": "0.6.0",
+    "@types/node": "^22",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "headband-example-ab-test",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "setup": "node --env-file=.env ab.mjs setup",
+    "assign": "node --env-file=.env ab.mjs assign",
+    "run-visitors": "node --env-file=.env ab.mjs run",
+    "teardown": "node --env-file=.env ab.mjs teardown"
+  }
+}

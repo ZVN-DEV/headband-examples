@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Headband search, plain JS</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+      input, select { font: inherit; padding: 0.4rem; }
+      li { margin: 0.4rem 0; }
+      mark { background: #fde68a; }
+      #status { color: #666; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Products</h1>
+    <form id="search-form">
+      <input id="q" type="search" placeholder="Search products" autocomplete="off" />
+      <select id="category">
+        <option value="">All categories</option>
+        <option value="shoes">Shoes</option>
+        <option value="jackets">Jackets</option>
+        <option value="accessories">Accessories</option>
+      </select>
+    </form>
+    <p id="status"></p>
+    <ul id="results"></ul>
+    <script src="config.js"></script>
+    <script src="search.js"></script>
+  </body>
+</html>

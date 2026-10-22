@@ -1,0 +1,39 @@
+# Runs the Postgres connector every 15 minutes.
+# Add POSTGRES_DATABASE_URL and HEADBAND_ADMIN_KEY under Settings > Secrets and variables > Actions.
+# If this folder is not the repository root, set defaults.run.working-directory.
+name: Headband sync
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: headband-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: node postgres.mjs
+        env:
+          POSTGRES_DATABASE_URL: ${{ secrets.POSTGRES_DATABASE_URL }}
+          HEADBAND_ADMIN_KEY: ${{ secrets.HEADBAND_ADMIN_KEY }}
+          POSTGRES_TABLE: products
+          HEADBAND_INDEX: products
+          HEADBAND_RECONCILE: "true"
+          HEADBAND_REPORT_RUNS: "true"
+          HEADBAND_DEAD_LETTER_PATH: logs/dead-letter.jsonl
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: headband-dead-letter
+          path: logs/
+          if-no-files-found: ignore

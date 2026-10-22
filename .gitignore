@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+.venv/
+.next/
+dist/
+__pycache__/
+*.log
+next-env.d.ts
+# browser-js keeps its search key in config.js
+browser-js/config.js

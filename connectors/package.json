@@ -1,0 +1,24 @@
+{
+  "name": "headband-connectors",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bounded backfill scripts that copy Postgres, MySQL, Shopify and Stripe records into a Headband index.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "sync:postgres": "node --env-file=.env postgres.mjs",
+    "sync:batadb": "node --env-file=.env postgres.mjs",
+    "sync:mysql": "node --env-file=.env mysql.mjs",
+    "sync:shopify": "node --env-file=.env shopify.mjs",
+    "sync:stripe": "node --env-file=.env stripe.mjs",
+    "test": "node --test test/unit.test.mjs"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0",
+    "pg": "^8.13.0",
+    "stripe": "^17.0.0"
+  }
+}
