@@ -8,9 +8,9 @@ Packages (all on npm):
 
 | Package             | Version |
 | ------------------- | ------- |
-| `@headband/sync`    | 0.1.0   |
-| `@headband/drizzle` | 0.1.0   |
-| `@headband/cli`     | 0.6.0   |
+| `@headband/sync`    | 0.1.1   |
+| `@headband/drizzle` | 0.1.1   |
+| `@headband/cli`     | 0.6.1   |
 | `drizzle-orm`       | 0.45.4 (peer: 0.40 or later, below 1.0) |
 
 ## What is in here
@@ -109,8 +109,8 @@ longer exists.
 - `projectId` in `headband.config.ts` matters: the CLI login key is
   org-wide, and without it `schema apply` creates the index in your Default
   project.
-- `headband.config.ts` casts `db` for `drizzleAdapter`. Version 0.1.0 types
-  `db.execute` more narrowly than Drizzle does, so a strict TypeScript build
-  fails without the cast. It works at runtime either way.
+- `headband.config.ts` casts `db` for `drizzleAdapter`. Only version 0.1.0 needs
+  it: it types `db.execute` more narrowly than Drizzle does. From 0.1.1 a strict
+  TypeScript build passes without the cast.
 - A foreign key with `ON DELETE CASCADE` or `SET NULL` can hide a parent
   delete from `rel()` fan-out; see the `@headband/drizzle` README.

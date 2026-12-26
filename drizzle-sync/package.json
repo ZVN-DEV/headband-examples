@@ -8,13 +8,13 @@
     "demo:inline": "tsx --env-file=.env scripts/demo-inline.ts"
   },
   "dependencies": {
-    "@headband/drizzle": "0.1.0",
-    "@headband/sync": "0.1.0",
+    "@headband/drizzle": "0.1.1",
+    "@headband/sync": "0.1.1",
     "drizzle-orm": "0.45.4",
     "pg": "^8.13.0"
   },
   "devDependencies": {
-    "@headband/cli": "0.6.0",
+    "@headband/cli": "0.6.1",
     "@types/node": "^22",
     "@types/pg": "^8.11.0",
     "tsx": "^4.19.0",
